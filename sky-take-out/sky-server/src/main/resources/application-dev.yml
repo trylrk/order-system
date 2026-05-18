@@ -1,0 +1,32 @@
+sky:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    host: localhost
+    port: 3306
+    database: sky_take_out
+    username: root
+    password: 123456
+
+  alioss:
+    endpoint: oss-cn-beijing.aliyuncs.com
+    access-key-id: 改成自己的阿里云密钥
+    access-key-secret: 改成自己的阿里云密钥Secret
+    bucket-name: sky-itcast887
+
+  redis:
+    host: localhost
+    port: 6379
+#    password: 123456
+    database: 10
+  wechat:
+    appid: wxeea20cc34b3f9a85
+    secret: 575559938fe84921e0b0a29bac517abd
+#    mchid: 1600012345//商户号
+#    mchSerialNo: 12345678901234567890123456789012//商户证书序列号
+#    privateKeyFilePath: D:/BaiduNetdiskDownload/rm//商户私钥文件路径
+##    privateKey: 12345678901234567890123456789012//商户私钥
+#    apiV3Key: 12345678901234567890123456789012//APIv3密钥
+#    weChatPayCertFilePath: D:/BaiduNetdiskDownload//商户证书文件路径
+#    notifyUrl: https://6e9e9367.r9.vip.cpolar.cn/notify/paySuccess   //支付成功回调地址  前面填写内网穿透地址  后面是某个controller
+#    refundNotifyUrl:  https://6e9e9367.r9.vip.cpolar.cn//notify/refundSuccess//退款成功回调地址  前面填写内网穿透地址  后面是某个controller
+

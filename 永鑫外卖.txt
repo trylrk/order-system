@@ -1,0 +1,7 @@
+永鑫外卖
+启动redis步骤 进入文件夹 cmd  先启动 redis-server.exe redis.windows.conf   在打开一次cmd  redis-cli.exe -h localhost -p 6379 -a 123456  登录
+
+
+
+
+redis  启动命令  redis-server.exe   

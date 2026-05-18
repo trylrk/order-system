@@ -1,0 +1,161 @@
+@startuml
+
+' 实体定义
+entity User {
+  *id: Long
+  openid: String
+  name: String
+  phone: String
+  sex: String
+  idNumber: String
+  avatar: String
+  createTime: LocalDateTime
+}
+
+entity AddressBook {
+  *id: Long
+  userId: Long
+  consignee: String
+  phone: String
+  sex: String
+  provinceCode: String
+  provinceName: String
+  cityCode: String
+  cityName: String
+  districtCode: String
+  districtName: String
+  detail: String
+  label: String
+  isDefault: Integer
+}
+
+entity Orders {
+  *id: Long
+  number: String
+  status: Integer
+  userId: Long
+  addressBookId: Long
+  orderTime: LocalDateTime
+  checkoutTime: LocalDateTime
+  payMethod: Integer
+  payStatus: Integer
+  amount: BigDecimal
+  remark: String
+  userName: String
+  phone: String
+  address: String
+  consignee: String
+  cancelReason: String
+  rejectionReason: String
+  cancelTime: LocalDateTime
+  estimatedDeliveryTime: LocalDateTime
+  deliveryStatus: Integer
+  deliveryTime: LocalDateTime
+  packAmount: int
+  tablewareNumber: int
+  tablewareStatus: Integer
+}
+
+entity OrderDetail {
+  *id: Long
+  name: String
+  orderId: Long
+  dishId: Long
+  setmealId: Long
+  dishFlavor: String
+  number: Integer
+  amount: BigDecimal
+  image: String
+}
+
+entity Dish {
+  *id: Long
+  name: String
+  categoryId: Long
+  price: BigDecimal
+  image: String
+  description: String
+  status: Integer
+  createTime: LocalDateTime
+  updateTime: LocalDateTime
+  createUser: Long
+  updateUser: Long
+}
+
+entity Category {
+  *id: Long
+  type: Integer
+  name: String
+  sort: Integer
+  status: Integer
+  createTime: LocalDateTime
+  updateTime: LocalDateTime
+  createUser: Long
+  updateUser: Long
+}
+
+entity DishFlavor {
+  *id: Long
+  dishId: Long
+  name: String
+  value: String
+}
+
+entity Setmeal {
+  *id: Long
+  categoryId: Long
+  name: String
+  price: BigDecimal
+  status: Integer
+  description: String
+  image: String
+  createTime: LocalDateTime
+  updateTime: LocalDateTime
+  createUser: Long
+  updateUser: Long
+}
+
+entity SetmealDish {
+  *id: Long
+  setmealId: Long
+  dishId: Long
+  name: String
+  price: BigDecimal
+  copies: Integer
+}
+
+entity ShoppingCart {
+  *id: Long
+  name: String
+  userId: Long
+  dishId: Long
+  setmealId: Long
+  dishFlavor: String
+  number: Integer
+  amount: BigDecimal
+  image: String
+  createTime: LocalDateTime
+}
+
+' 关系定义
+User ||--o{ AddressBook : has
+User ||--o{ Orders : places
+User ||--o{ ShoppingCart : owns
+
+AddressBook ||--o{ Orders : used in
+
+Orders ||--o{ OrderDetail : contains
+
+Category ||--o{ Dish : contains
+Category ||--o{ Setmeal : contains
+
+Dish ||--o{ DishFlavor : has
+Dish ||--o{ OrderDetail : included in
+Dish ||--o{ SetmealDish : part of
+Dish ||--o{ ShoppingCart : added to
+
+Setmeal ||--o{ OrderDetail : included in
+Setmeal ||--o{ SetmealDish : consists of
+Setmeal ||--o{ ShoppingCart : added to
+
+@enduml
